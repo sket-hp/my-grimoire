@@ -344,3 +344,145 @@ footer { margin-top: auto; padding-top: 35px; color: #514956; font-size: 8px; te
   overflow-wrap: anywhere;
   color: #332a2b;
 }
+
+/* =================================
+   MOBILE RESPONSIVE FIX
+================================= */
+
+@media screen and (max-width: 560px) {
+
+  /* 전체 화면 */
+  .scene {
+    min-height: 100svh;
+    padding: 28px 14px 20px;
+    overflow-x: hidden;
+  }
+
+  /* 시작 화면의 책 영역 */
+  .book-stage {
+    width: 100%;
+    height: 310px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  /* 책 크기와 비율 */
+  .book {
+    width: 205px;
+    height: 260px;
+    transform: rotateX(5deg) rotateY(-5deg);
+    transform-origin: center center;
+  }
+
+  /* 비밀번호 입력창 */
+  .access-panel {
+    width: min(340px, 92vw);
+    margin-top: 12px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .input-row {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .input-row input {
+    width: 0;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .input-row button {
+    flex-shrink: 0;
+    padding: 10px 12px;
+  }
+
+  /* 대사 */
+  .dialogue {
+    margin-top: 20px;
+    min-height: 65px;
+    padding: 0 8px;
+  }
+
+  /* 펼쳐진 설정집 */
+  .library {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .open-book {
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* 양쪽 종이 비율 3:4 */
+  .spread-page {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+    padding: 18px 12px 38px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .spread-page h3 {
+    font-size: clamp(15px, 4vw, 19px);
+    line-height: 1.4;
+  }
+
+  .portrait-placeholder {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-height: 125px;
+    margin: 10px 0;
+  }
+
+  .details p {
+    line-height: 1.7;
+    padding-bottom: 6px;
+  }
+
+  .details b {
+    min-width: 38px;
+  }
+
+  .page-number {
+    bottom: 12px;
+    right: 12px;
+    font-size: 8px;
+  }
+
+  .page-controls {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .page-controls button {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+}
+
+/* 작은 휴대폰 */
+@media screen and (max-width: 360px) {
+
+  .book {
+    transform: scale(.88) rotateX(5deg) rotateY(-5deg);
+  }
+
+  .spread-page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .spread-page h3 {
+    font-size: 14px;
+  }
+
+}
