@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sealed Grimoire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <p class="eyebrow">A PRIVATE ARCHIVE · EST. UNKNOWN</p>
+
+    <section class="intro" id="intro">
+      <h1>THE SEALED GRIMOIRE</h1>
+      <p class="subtitle">허락된 자만이 이 책의 내용을 열람할 수 있다.</p>
+    </section>
+
+    <section class="book-stage" id="bookStage" aria-label="잠겨 있는 검은 마도서">
+      <div class="book closed-book" id="book">
+        <div class="book-pages"></div>
+        <div class="book-cover">
+          <div class="cover-border"></div>
+          <div class="cover-emblem">✧</div>
+          <div class="cover-title">ARCANA<br><span>OBSCURA</span></div>
+          <div class="cover-subtitle">LIBER SECRETORUM</div>
+          <div class="chain chain-one"></div>
+          <div class="chain chain-two"></div>
+          <div class="lock" id="lock" aria-hidden="true">
+            <div class="lock-shackle"></div>
+            <div class="lock-body"><span>✦</span></div>
+          </div>
+        </div>
+        <div class="book-spine"></div>
+      </div>
+    </section>
+
+    <section class="access-panel" id="accessPanel">
+      <label for="passwordInput">ACCESS KEY</label>
+      <div class="input-row">
+        <input
+  id="passwordInput"
+  type="text"
+  placeholder="암호를 입력하세요"
+  autocomplete="off"
+  lang="ko"
+  inputmode="text"
+  spellcheck="false"
+>
+        <button id="unlockButton" type="button">UNLOCK</button>
+      </div>
+      <p class="hint">두 개의 열쇠 중 하나를 입력하라.</p>
+    </section>
+
+    <section class="dialogue" id="dialogue" aria-live="polite">
+      <p id="dialogueText"></p>
+      <button id="continueButton" class="continue-button" type="button" hidden>계속하기 <span>→</span></button>
+    </section>
+
+    <section class="library hidden" id="library">
+      <header class="library-header">
+        <p class="eyebrow">ARCHIVE UNSEALED</p>
+        <h2 id="archiveTitle">기록의 서고</h2>
+        <p id="archiveDescription"></p>
+      </header>
+
+      <div class="open-book">
+        <div class="spread-page left-page">
+          <p class="page-kicker" id="leftKicker">I · IDENTITY</p>
+          <h3 id="characterName">캐릭터 이름</h3>
+          <img class="portrait-placeholder"
+     src="images/character.png"
+     alt="캐릭터 초상화">
+          <p id="characterIntro">이곳에 캐릭터의 간단한 소개를 작성하세요.</p>
+          <span class="page-number">01</span>
+        </div>
+        <div class="spread-page right-page">
+          <p class="page-kicker" id="rightKicker">II · RECORD</p>
+          <h3 id="rightTitle">기본 기록</h3>
+          <div id="characterDetails" class="details">
+            <p><b>이름</b> 캐릭터 이름</p>
+            <p><b>나이</b> 나이 입력</p>
+            <p><b>소속</b> 소속 입력</p>
+            <p><b>성격</b> 성격 입력</p>
+          </div>
+          <span class="page-number">02</span>
+        </div>
+      </div>
+
+      <nav class="page-controls" aria-label="페이지 이동">
+        <button id="prevPage" type="button" disabled>← 이전</button>
+        <span id="pageIndicator">01 — 02</span>
+        <button id="nextPage" type="button">다음 →</button>
+      </nav>
+      <button id="relockButton" class="relock-button" type="button">책을 덮고 잠그기</button>
+    </section>
+
+    <footer>NO UNAUTHORIZED COPIES · KEEP THIS SECRET</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
