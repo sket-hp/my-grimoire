@@ -514,3 +514,22 @@ footer { margin-top: auto; padding-top: 35px; color: #514956; font-size: 8px; te
     margin-top: 40px;
   }
 }
+
+.portrait-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.portrait-area[hidden] {
+  display: none !important;
+}
+
+.portrait-placeholder {
+  width: min(100%, 240px);
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}

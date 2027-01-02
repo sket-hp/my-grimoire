@@ -17,26 +17,27 @@ const CONFIG = {
       intro: "이곳에 캐릭터의 인상이나 핵심 설정을 간단하게 적어주세요.",
       rightTitle: "기본 프로필",
       details: [
-        ["이름", "캐릭터 이름"],
+        ["이름", "이름 입력"],
         ["나이", "나이 입력"],
         ["소속", "소속 입력"],
-        ["성격", "성격 입력"]
+        ["성격", ""]
       ],
       pages: [
         {
           leftKicker: "I · IDENTITY",
           name: "코니티오 루크렌",
-          intro: "이곳에 캐릭터의 인상이나 핵심 설정을 간단하게 적어주세요.",
+          intro: "캐릭터 소개",
+          portrait: "images/conitio.png",
           rightKicker: "II · RECORD",
           rightTitle: "기본 프로필",
-          details: [["이름", "캐릭터 이름"], ["나이", "나이 입력"], ["소속", "소속 입력"], ["성격", "성격 입력"]]
+          details: [["이름", "코니티오 루크렌"], ["나이", "27세"], ["소속", "소속 입력"], ["성격", "#차분한, #진중한, #책벌레"]]
         },
         {
           leftKicker: "III · APPEARANCE",
-          name: "외형과 특징",
+          name: "비밀설정",
           intro: "외모, 복장, 말투, 습관 등 눈에 띄는 특징을 적어주세요.",
           rightKicker: "IV · PERSONALITY",
-          rightTitle: "성격과 취향",
+          rightTitle: "",
           details: [["키워드", "차분함 · 신중함"], ["좋아하는 것", "입력"], ["싫어하는 것", "입력"], ["특이사항", "입력"]]
         }
       ]
@@ -47,6 +48,7 @@ const CONFIG = {
       unlockLine: "…그 이름을 알고 있다니. 너에게 감춰진 장을 보여주지.",
       name: "캐릭터 B",
       intro: "이곳에는 공개되지 않았던 비밀 설정을 적어주세요.",
+      portrait: "images/kurios.png",
       rightTitle: "기밀 프로필",
       details: [
   ["과거", "어린 시절부터 마법에 남다른 재능을 보였다. 그러나 어느 날 발생한 사건을 계기로 자신의 능력을 숨기기 시작했다. 이후 그는 사람들과 거리를 두며 홀로 연구에 몰두했다."],
@@ -62,14 +64,16 @@ const CONFIG = {
           leftKicker: "I · CLASSIFIED",
           name: "숨겨진 기록",
           intro: "이곳에는 공개되지 않았던 비밀 설정을 적어주세요.",
+          portrait: "images/kurios.png",
           rightKicker: "II · THE TRUTH",
           rightTitle: "기밀 프로필",
-          details: [["진실", "숨겨진 진실"], ["과거", "과거의 사건"], ["목적", "진짜 목적"], ["비밀", "아직 밝혀지지 않은 사실"]]
+          details: [["진실", "세상의 지혜를 통달한 지식의 악마. 지혜를 빌려주는 대신, 대가로 계약자의 정신과 육신을 잠식하며 지배하려한다고 알려져 있으나 "], ["과거", "과거의 사건"], ["비밀", "아직 밝혀지지 않은 사실"]]
         },
         {
           leftKicker: "III · FRAGMENTS",
           name: "기억의 파편",
           intro: "과거의 사건이나 인물의 내면을 조금 더 자세하게 적어주세요.",
+          portrait: "images/kurios_secret.png",
           rightKicker: "IV · SEALED",
           rightTitle: "봉인된 정보",
           details: [["관계", "숨겨진 관계"], ["사건", "중요한 사건"], ["진상", "진상 입력"], ["비고", "추가 설정"]]
@@ -146,6 +150,17 @@ function showPage(index) {
   document.getElementById("leftKicker").textContent = page.leftKicker;
   document.getElementById("characterName").textContent = page.name;
   document.getElementById("characterIntro").textContent = page.intro;
+  // 페이지별 초상화 표시
+const portraitArea = document.getElementById("portraitArea");
+const characterPortrait = document.getElementById("characterPortrait");
+
+if (page.portrait) {
+  characterPortrait.src = page.portrait;
+  portraitArea.hidden = false;
+} else {
+  characterPortrait.removeAttribute("src");
+  portraitArea.hidden = true;
+}
   document.getElementById("rightKicker").textContent = page.rightKicker;
   document.getElementById("rightTitle").textContent = page.rightTitle;
 
