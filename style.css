@@ -344,129 +344,140 @@ footer { margin-top: auto; padding-top: 35px; color: #514956; font-size: 8px; te
   overflow-wrap: anywhere;
   color: #332a2b;
 }
-/* ==========================================
-   MOBILE BOOK LAYOUT - VERSION 2
-========================================== */
+
+/* =====================================
+   MOBILE : VERTICAL BOOK LAYOUT
+===================================== */
 
 @media screen and (max-width: 560px) {
 
   html, body {
     width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
   }
 
   .scene {
     width: 100%;
-    padding: 24px 16px;
-    overflow-x: hidden;
+    min-height: 100vh;
+    padding: 25px 16px;
+    overflow: visible;
+  }
+
+  /* 시작 화면 책 */
+  .book-stage {
+    width: 100%;
+    height: 300px;
+    margin: 10px 0 15px;
+  }
+
+  .book {
+    width: 205px;
+    height: 260px;
+    transform: rotateX(5deg) rotateY(-5deg);
+  }
+
+  /* 비밀번호 입력창 */
+  .access-panel {
+    width: 100%;
+    max-width: 340px;
+    margin: 15px auto;
   }
 
   /* 설정집 전체 */
   .library {
     width: 100%;
     max-width: 100%;
-    margin: 15px auto;
-    padding: 0;
+    margin: 20px auto;
   }
 
   .library-header {
-    width: 100%;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
   }
 
-  /* 펼쳐진 책의 크기를 직접 지정 */
+  /* 책을 세로 방향으로 펼치기 */
   .open-book {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    display: flex !important;
+    flex-direction: column !important;
 
     width: 100%;
-    height: calc((100vw - 32px) * 0.666667);
-
+    height: auto;
+    max-height: none;
     min-height: 0;
-    max-height: 560px;
 
-    overflow: hidden;
-    align-items: stretch;
+    overflow: visible;
     gap: 0;
   }
 
-  /* 왼쪽, 오른쪽 페이지 공통 */
+  /* 각 페이지 */
   .spread-page {
     display: block;
 
     width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
+    height: auto;
+    min-height: 420px;
+
+    aspect-ratio: auto;
+
+    padding: 25px 22px 45px;
+
+    overflow: visible;
 
     box-sizing: border-box;
 
-    padding: 18px 12px 35px;
+    font-size: 13px;
+    line-height: 1.9;
 
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    font-size: 11px;
-    line-height: 1.8;
-
-    word-break: normal;
+    word-break: keep-all;
     overflow-wrap: anywhere;
-
-    overscroll-behavior: contain;
   }
 
+  /* 첫 번째 페이지 */
   .left-page {
-    border-radius: 5px 0 0 5px;
-    border-right: 1px solid rgba(70,50,38,.3);
+    border-radius: 6px 6px 0 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(70,50,38,.3);
   }
 
+  /* 두 번째 페이지 */
   .right-page {
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 0 6px 6px;
   }
 
   /* 페이지 제목 */
   .spread-page h3 {
-    font-size: clamp(14px, 4vw, 19px);
-    line-height: 1.5;
-    margin: 12px 0;
+    font-size: 21px;
+    margin: 15px 0;
   }
 
   .page-kicker {
-    font-size: 8px;
-    letter-spacing: .08em;
+    font-size: 9px;
   }
 
-  /* 초상화 */
+  /* 캐릭터 초상화 */
   .portrait-placeholder {
     display: block;
-    width: 100%;
+    width: min(100%, 240px);
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    margin: 12px 0;
+    margin: 20px auto;
   }
 
-  /* 설명 */
-  .spread-page p {
-    max-width: 100%;
-  }
-
+  /* 설정 내용 */
   .details {
     width: 100%;
   }
 
   .details p {
-    width: 100%;
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    font-size: 11px;
-    overflow-wrap: anywhere;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    font-size: 13px;
   }
 
   .details b {
     display: block;
-    min-width: 0;
-    margin-bottom: 3px;
+    margin-bottom: 5px;
   }
 
   /* 페이지 번호 */
@@ -474,37 +485,32 @@ footer { margin-top: auto; padding-top: 35px; color: #514956; font-size: 8px; te
     position: static;
     display: block;
     text-align: right;
-    margin-top: 20px;
-    font-size: 8px;
+    margin-top: 30px;
   }
 
-  /* 페이지 버튼 */
+  /* 페이지 이동 버튼 */
   .page-controls {
-    position: relative;
     width: 100%;
-    margin: 22px auto 12px;
+    margin: 25px auto;
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
   .page-controls button {
-    padding: 10px;
-    white-space: nowrap;
+    padding: 11px 13px;
   }
 
   .page-controls span {
+    font-size: 10px;
     white-space: nowrap;
-    font-size: 9px;
   }
 
   .relock-button {
-    position: relative;
-    margin: 15px auto;
+    margin: 20px auto;
   }
 
   footer {
-    margin-top: 35px;
+    margin-top: 40px;
   }
 }
